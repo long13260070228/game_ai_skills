@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 客户端开发与代码复核"
+  short_description: "按六项规范开发，接入 OpenSpec 需求流程，核查热更绑定与验收证据"
+  default_prompt: "使用 $unity-client-dev 先检查目标主包的 ILRuntime 绑定和审批要求，再按项目规范实施与自审。"

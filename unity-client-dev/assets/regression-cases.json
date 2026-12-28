@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "business-suite",
+  "protocol": {
+    "sign": {"info": {"signDays": 4, "signTotalDays": 2, "canSign": 1, "lastReward": 10, "dayRewards": [10, 20, 30, 40, 50, 60], "totalRewards": [{"count": 2, "reward": ""}, {"count": 4, "reward": ""}, {"count": 6, "reward": ""}]}},
+    "detail": {"request": "getSingleActive", "activeName": "sign"},
+    "day": {"request": "drawActiveReward", "activeName": "sign", "tab": "signDay"},
+    "total": {"request": "drawActiveReward", "activeName": "sign", "tab": "signTotal"},
+    "success": {"resultCode": 100, "isSuccess": true, "rewardList": "", "addition": {}},
+    "failure": {"isSuccess": false},
+    "slot": {"oldVersion": 1, "snapshotVersion": 2, "nextAction": "checkout", "lateOp": "spin"}
+  },
+  "cases": {
+    "sign.entry": {
+      "steps": ["仅显示入口", "跨天后模拟状态开放和可签到详情"],
+      "samples": ["sign", "detail"],
+      "expected": {"entry": true, "redDot": true, "window": false, "detailRequests": 1}
+    },
+    "sign.open": {
+      "steps": ["入口和签到窗口同时存在", "跨天后返回同一期次的开放状态与详情", "按用户、期次和活动统计详情请求"],
+      "samples": ["sign", "detail"],
+      "expected": {"entry": true, "redDot": true, "window": true, "detailRequests": 1, "signDays": 4}
+    },
+    "sign.expired": {
+      "steps": ["窗口打开时挂起旧详情", "跨天后返回活动关闭", "投递旧详情并推进弹窗队列"],
+      "samples": ["sign", "detail"],
+      "expected": {"window": false, "entry": false, "redDot": false, "queued": false, "staleWrites": 0}
+    },
+    "sign.retry": {
+      "steps": ["跨天状态请求失败", "重连后重新请求并返回可签到详情"],
+      "samples": ["failure", "sign", "detail"],
+      "expected": {"closedOnFailure": false, "pending": false, "resynced": true, "redDot": true}
+    },
+    "sign.reopen": {
+      "steps": ["请求中关窗再打开", "新详情先到，旧详情后到", "再次派发跨天事件"],
+      "samples": ["detail", "sign"],
+      "expected": {"staleCallbacks": 0, "windowListeners": 1, "staleWrites": 0}
+    },
+    "reward.day": {
+      "steps": ["可签到状态连续点两次", "模拟成功，先合并数据再执行回调", "等待动画和弹窗"],
+      "samples": ["sign", "day", "success"],
+      "expected": {"tab": "signDay", "requests": 1, "mergedBeforeCallback": true, "popups": 1}
+    },
+    "reward.retry": {
+      "steps": ["模拟当日签到失败", "确认控件恢复后重试一次并模拟成功"],
+      "samples": ["sign", "day", "failure", "success"],
+      "expected": {"retryEnabled": true, "failurePopups": 0, "requests": 2, "popups": 1}
+    },
+    "reward.total": {
+      "steps": ["双击第 4 天的累计奖励", "模拟成功并更新 signTotalDays 为 4", "再次点同档"],
+      "samples": ["sign", "total", "success"],
+      "expected": {"tab": "signTotal", "requests": 1, "popups": 1, "signTotalDays": 4}
+    },
+    "slot.reconnect": {
+      "steps": ["挂起旧回合请求后断线", "重连恢复未结算盘面", "投递旧请求的晚到回包", "核对下一动作和付费请求次数"],
+      "samples": ["slot"],
+      "expected": {"staleWrites": 0, "restored": true, "nextAction": "checkout", "paidRequests": 0}
+    }
+  }
+}

@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+
+/// <summary>最小数据替身，仅运行核过内容的纯逻辑片段。</summary>
+public static class Cases
+{
+    private sealed class TotalRewardsInfo { public int count; }
+    private enum GodSlotAction { Spin, Clear, Sword, Flame, Drop, Break, Gather, Checkout, AttackBoss }
+
+    // 签到进度使用实际方法体，阈值取 2、4、6 天。
+    private static float Progress(int signDays, List<TotalRewardsInfo> totalRewards) { @PROGRESS@ }
+
+    // 累计奖励仅检查首个资格条件，不调用网络和展示接口。
+    private static bool Eligible(int signDays, int signTotalDays)
+    {
+        var info = new TotalRewardsInfo { count = 4 };
+        return @ELIGIBLE@;
+    }
+
+    // 重连动作取实际解析方法体。
+    private static bool Parse(string op, out GodSlotAction action) { @ACTION@ }
+
+    public static bool Sign()
+    {
+        var rewards = new List<TotalRewardsInfo>();
+        if (Progress(1, rewards) != 0f) return false;
+        for (int i = 2; i <= 6; i += 2) rewards.Add(new TotalRewardsInfo { count = i });
+        return Progress(0, rewards) == 0f && Progress(2, rewards) == 1f / 3f &&
+               Progress(3, rewards) == 0.5f && Progress(7, rewards) == 1f;
+    }
+
+    public static bool Reward()
+    {
+        return !Eligible(3, 0) && Eligible(4, 0) && !Eligible(5, 4);
+    }
+
+    public static bool Action()
+    {
+        GodSlotAction action;
+        return Parse("checkout", out action) && action == GodSlotAction.Checkout &&
+               Parse("attackBoss", out action) && action == GodSlotAction.AttackBoss &&
+               !Parse("unknown", out action);
+    }
+}
