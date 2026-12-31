@@ -42,6 +42,16 @@ python -B -X utf8 "$toolsDir/lifecycle_probe.py" --owner UILingxiaoPavilionWin L
 
 ## 07 UI 与 Prefab
 
+### Unity Prefab Parser MCP
+
+服务 `unity-prefab-parser` 使用 [luckynee/unity-prefab-parser-mcp 源码](https://github.com/luckynee/unity-prefab-parser-mcp.git)。`unity-prefab-parser-mcp` Skill 的安装来源见[首次使用流程](../SKILL.md)。两者独立检查，不能把服务仓库作为 Skill 目录安装。
+
+1. 优先复用已有配置和可用的服务目录。接口不可见时先核对服务是否启用、Node 路径、`dist/index.js` 和会话加载状态。已禁用或限制接口时保留原设置。已有远程服务时无需为会话调用重复安装。
+2. 需要安装服务时，在 Unity 工程和 Skill 目录之外选择独立位置。按仓库的 `package.json` 核对 Node 版本。仅在源码缺失时使用 `git clone https://github.com/luckynee/unity-prefab-parser-mcp.git`。进入源码目录，按 README 执行 `npm install`、`npm run build`，确认生成 `dist/index.js`。任一步失败都先报告，不登记无效入口。
+3. 对尚未注册的本地服务，可用 `codex mcp add unity-prefab-parser -- node "<dist/index.js 的绝对路径>"` 登记，替换为实际路径。重载后核对四个接口。UGUI 性能和资源审查脚本的 `--server` 传源码根目录，不能传入口文件。只做环境检查时不运行初始化或扫描。
+
+### UI 绑定复核
+
 先从真实开窗、菜单配置或资源路由定位 prefab。可用时按 unity-prefab-parser-mcp 的流程浏览目录、列出资源并 parse_unity_file。以 compact 看结构，必要时检查 standard 和原始序列化字段。缓存缺失或陈旧时核实项目与 .meta，遵守只读范围。不得仅凭 MCP 输出省略的默认值或 Unknown 断言节点缺失。
 
 ```powershell

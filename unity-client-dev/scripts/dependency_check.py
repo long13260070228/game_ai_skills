@@ -21,6 +21,7 @@ UNITY_PATHS = {
 SKILLS = OPENSPEC_SKILLS + tuple(UNITY_PATHS)
 OPTIONAL = ("openspec-continue-change", "openspec-sync-specs")
 SERVER = "unity-prefab-parser"
+SERVER_REPO = "https://github.com/luckynee/unity-prefab-parser-mcp.git"
 TOOLS = ("init_unity_project", "browse_unity_project", "list_unity_assets", "parse_unity_file")
 
 
@@ -89,7 +90,7 @@ def mcp_status(configs):
         except (OSError, ValueError, TypeError, AttributeError):
             return f"配置无法解析，请核对 {path}"
     if not server:
-        return "配置文件未找到该服务，请核对会话工具"
+        return f"配置文件未找到该服务，请核对会话工具。服务源码 {SERVER_REPO}"
     if server.get("enabled") is False:
         return "配置已禁用"
     allowed = server.get("enabled_tools", TOOLS)
@@ -114,7 +115,7 @@ def mcp_status(configs):
         if not entry.is_absolute():
             return "已配置，需核对 Node 入口及启动目录"
         if not entry.is_file():
-            return "Node 服务入口文件不存在，请核对 args"
+            return f"Node 服务入口文件不存在，请核对 args 和 dist/index.js 构建结果。服务源码 {SERVER_REPO}"
         return "已找到 Node 和服务入口，连接待会话确认"
     return "已找到启动程序，连接待会话确认"
 

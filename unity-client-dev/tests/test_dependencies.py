@@ -94,6 +94,21 @@ class DependencyTests(unittest.TestCase):
         self.run_cli.assert_not_called()
 
     @unittest.skipIf(deps.tomllib is None, "TOML reader unavailable")
+    def test_parser_source_is_independent_of_the_skill(self):
+        """Report the service repository even if the wrapper Skill is already present."""
+        self.make_entry(self.codex / "skills", "unity-prefab-parser-mcp")
+        url = "https://github.com/luckynee/unity-prefab-parser-mcp.git"
+        _, report = self.invoke("--check")
+        self.assertIn(url, report)
+        self.assertFalse((self.codex / "config.toml").exists())
+        self.run_cli.assert_not_called()
+        config = self.codex / "config.toml"
+        config.write_text("[mcp_servers.unity-prefab-parser]\nurl='https://example.invalid/mcp'\n",
+                          encoding="utf-8")
+        self.assertNotIn(url, self.invoke("--check")[1])
+        self.run_cli.assert_not_called()
+
+    @unittest.skipIf(deps.tomllib is None, "TOML reader unavailable")
     def test_parser_config_paths_and_overrides(self):
         config = self.home / "config.toml"
         override = self.root / "config.toml"
@@ -103,8 +118,10 @@ class DependencyTests(unittest.TestCase):
         self.assertIn("找不到启动程序", deps.mcp_status([config]))
         self.which.return_value = "node"
         self.assertIn("入口文件不存在", deps.mcp_status([config]))
+        self.assertIn(deps.SERVER_REPO, deps.mcp_status([config]))
         entry.touch()
         self.assertIn("连接待会话确认", deps.mcp_status([config]))
+        self.assertNotIn(deps.SERVER_REPO, deps.mcp_status([config]))
         override.write_text(header + "enabled=false\n", encoding="utf-8")
         self.assertIn("禁用", deps.mcp_status([config, override]))
         override.write_text(header + "disabled_tools=['parse_unity_file']\n", encoding="utf-8")

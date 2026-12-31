@@ -3,7 +3,7 @@ name: unity-client-dev
 description: 本地 Unity 工程所有代码实现任务必须使用本 Skill。首次开发自动补装缺失的 Unity 专项 Skill、OpenSpec CLI 和核心 Skill，检查 MCP 及工程接入情况。适用于 newproject_client、ff3d_client、god2d_client 和其他 Unity 工程的新功能、Bug 修复、优化、重构、代码片段、补丁和测试。Unity 需求采用已有 OpenSpec 工作流时，配合探索、提案、实施、续做、验收及归档。热更编码前优先核查 ILRuntime 注册、委托、泛型与跨域适配，避免引入未确认的绑定依赖。实施前核对设计审核与主工程、ILRuntime、MotionFramework 手动授权，交付前自审验证。也用于只读接口查询和代码审查。
 ---
 
-# Unity 客户端业务开发与复核 · V2.2
+# Unity 客户端业务开发与复核 · V2.2.1
 
 在目标工程内完成需求。将用户给出的设计、现有模块及协议作为依据，区分业务要求、当前实现和改进建议。下文路径除特别标注外均相对工程根。
 
@@ -24,7 +24,8 @@ python -B -X utf8 "$skillDir/scripts/ensure_project.py" --root . --check
 
 3. **补装范围。** [安装脚本](scripts/dependency_install.py) 先查工程级和用户级目录。仅补缺失项到 `$CODEX_HOME/skills`（默认 `~/.codex/skills`），已有目录保留。通过 Git 和 Codex 的 skill-installer 从 [touchatoms/game_ai_skills 的 main 分支](https://github.com/touchatoms/game_ai_skills/tree/main) 分别获取 `ugui-static-performance`、`unity-prefab-parser-mcp` 和 `game_ai_unity_resource_audit/unity-resource-audit`。按内层目录名校验 SKILL.md。远端尚未发布、权限不足或安装失败时报告具体路径，继续其他项，不切换到未经指定的仓库。
 4. **OpenSpec。** 系统未找到 CLI 且 npm 全局目录也无该包时，使用 `npm install -g @fission-ai/openspec@1.3.1` 匹配现有 1.x 流程。已有版本不升级、不降级。缺少[四个核心 Skill](references/openspec.md) 时，仅在临时目录运行 `openspec init --tools codex --profile core` 并复制缺项。保留目标工程原状，不对它运行 init 或 update。可选的 `openspec-continue-change`、`openspec-sync-specs` 只报告。缺少 npm、Git、Python 或安装器时说明对应影响和补齐建议，参考 [OpenSpec 官方说明](https://github.com/Fission-AI/OpenSpec#quick-start)。
-5. **复查和汇报。** [本地检查](scripts/dependency_check.py) 区分安装文件、CLI 版本与工程 `openspec/changes` 目录。对照会话 Skill 清单，刚安装的 Skill 提示下一轮核对加载。通过会话工具发现核对 `unity-prefab-parser` 的 `init_unity_project`、`browse_unity_project`、`list_unity_assets`、`parse_unity_file` 四个接口。安装解析 Skill 不会安装 MCP 服务、修改 MCP 配置或扫描资源。配置存在、接口可见、调用成功分别说明。简报补装结果和剩余缺项，继续不依赖缺项的工作。
+5. **复查和汇报。** [本地检查](scripts/dependency_check.py) 区分安装文件、CLI 版本与工程 `openspec/changes` 目录。对照会话 Skill 清单，刚安装的 Skill 提示下一轮核对加载。通过会话工具发现核对 `unity-prefab-parser` 的 `init_unity_project`、`browse_unity_project`、`list_unity_assets`、`parse_unity_file` 四个接口。配置存在、接口可见、调用成功分别说明。简报补装结果和剩余缺项，继续不依赖缺项的工作。
+   - **MCP 服务源码**来自 [luckynee/unity-prefab-parser-mcp](https://github.com/luckynee/unity-prefab-parser-mcp.git)。第 3 项的同名 Skill 提供使用指引。缺少服务或构建入口时，给出该源码地址，按[服务安装与复查](references/business-verification.md#unity-prefab-parser-mcp)协助处理。`--check` 和 `--install-missing` 均不自行拉取服务源码、改写 MCP 配置或扫描资源。
 6. **工程标记。** `--check` 不安装、不写入。只登记规范或明确禁止安装但允许写工程时，省略两项模式参数。可写模式保留原文，只补缺少的 `MARKER`、`RULE` 和 `ILR_RULE`。目标为根目录非空的 `AGENTS.override.md`，否则为 `AGENTS.md`。退出码仅反映标记状态，0 为完整，1 为待补齐，2 为定位或读写异常。无 Python 时手动核对，允许时按脚本补标。无法定位时不在其他目录写入。检查和标记不授予权限，始终执行六项规范。
 
 ## 所有代码改动必须遵循本规范
