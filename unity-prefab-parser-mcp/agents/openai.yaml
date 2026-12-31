@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Prefab Parser MCP"
+  short_description: "解析 Unity 预制体、场景和资源文件"
+  default_prompt: "使用 $unity-prefab-parser-mcp 分析当前 Unity 项目中指定的预制体。"

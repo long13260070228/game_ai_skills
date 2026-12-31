@@ -1,7 +1,9 @@
-"""Bind the nearest Unity project to the unity-client-dev skill on first use."""
+"""Inspect dependencies before checking or marking the nearest Unity project."""
 import argparse
 from pathlib import Path
 import sys
+
+import dependency_check
 
 MARKER = "<!-- unity-client-dev -->"
 ILR_RULE = "涉及 ILRuntime 热更时，写代码前先按 Skill 的绑定预检规范核对目标主包的跨域调用、委托和适配器。缺少必要注册或无法确认时，不写入该依赖，优先复用已确认的等价实现。交付前按实际改动复核。"
@@ -62,12 +64,21 @@ def ensure_binding(path, check):
 
 
 def main():
+    """Keep the marker exit code independent of optional workflow availability."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="Unity 工程或其内部路径")
-    parser.add_argument("--check", action="store_true", help="仅检查，不写入")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="仅检查，不写入")
+    mode.add_argument("--install-missing", action="store_true",
+                      help="首次使用时补齐缺失的用户级 Skill 和 OpenSpec CLI，复查后登记工程")
     args = parser.parse_args()
     try:
-        return ensure_binding(instruction_file(locate(args.root)), args.check)
+        root = locate(args.root)
+        if args.install_missing:
+            import dependency_install
+            dependency_install.install_missing(root)
+        dependency_check.report(root)
+        return ensure_binding(instruction_file(root), args.check)
     except (ValueError, OSError, RuntimeError) as error:
         parser.error(str(error))
 

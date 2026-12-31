@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UGUI 静态性能审查</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172b42;background:#f3f6fa;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:24px}h1,h2,h3{line-height:1.3}nav{display:flex;flex-wrap:wrap;gap:16px}a{color:#165ca7}section{margin:28px 0;scroll-margin-top:16px}.cards,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card,article{background:white;border:1px solid #d5dfeb;border-radius:12px;padding:20px;margin:12px 0}.badge{display:inline-block;background:#fff0cc;color:#684800;padding:2px 10px;border-radius:6px}.path,pre{overflow-wrap:anywhere;white-space:pre-wrap}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d5dfeb;padding:10px}.scroll{overflow:auto}.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.step{padding:12px;border:1px solid #9db5ce;border-radius:8px}.bar{height:16px;background:#276ca7}summary{cursor:pointer}footer{color:#42566e}@media(max-width:720px){.cards,.compare{grid-template-columns:1fr}main{padding:14px}}@media print{nav{display:none}body{background:white}main{max-width:none;padding:0}.card,article{break-inside:avoid}details>*{display:block!important}.scroll{overflow:visible}}
+</style>
+</head>
+<body><main>
+<header><h1>UGUI 静态性能审查</h1><p>页面骨架：以下占位内容须替换为本次证据与方案。</p>
+<nav aria-label="报告目录"><a href="#scope">范围</a><a href="#resources">资源</a><a href="#findings">方案</a><a href="#metrics">综合分析</a><a href="#order">实施顺序</a><a href="#evidence">证据</a></nav></header>
+<section id="scope"><h2>范围与覆盖</h2><div class="cards"><div class="card">{{项目、目标、快照、范围}}</div><div class="card"><strong>实际 Draw Call：未采样</strong><p>{{覆盖缺口}}</p></div></div></section>
+<section id="resources"><h2>资源分布</h2><div class="card">{{仅用脚本统计的原值生成条形图，附单位、范围及数据表}}</div></section>
+<section id="findings"><h2>优化方案</h2><article><h3>{{发现 ID 与结论}}</h3><span class="badge">{{置信度与验证状态}}</span><p class="path">{{完整节点路径与证据锚点}}</p><p>{{现状、建议、美术证据及必须保留的表现}}</p>
+<div class="compare"><div class="card"><h4>当前布局</h4><pre>{{当前局部节点树}}</pre></div><div class="card"><h4>建议布局</h4><pre>{{修改后节点树与约束}}</pre></div></div>
+<h4>代码职责与数据流</h4><div class="flow" role="group" aria-label="代码方案"><div class="step">{{触发入口}}</div><span aria-hidden="true">→</span><div class="step">{{绑定及刷新职责}}</div><span aria-hidden="true">→</span><div class="step">{{生命周期处理}}</div></div>
+<p>{{源码证据或待验证前提}}</p><h4>跨维度影响</h4><div class="scroll">{{五维方向矩阵与条件}}</div>
+<h4>修改后风险</h4><div class="scroll">{{触发、后果、缓解、验收、回退短表}}</div><h4>实施与验收</h4>{{步骤、依赖、验收和恢复配置}}</article></section>
+<section id="metrics"><h2>Draw Call / Overdraw / Rebuild</h2>{{三个维度各自的当前证据、目标、差异公式和条件代价卡}}</section>
+<section id="order"><h2>实施顺序</h2>{{实施依赖图与前置验证}}</section>
+<section id="evidence"><h2>证据与缺口</h2>{{本页证据锚点、实际文件相对链接、来源与未验证项}}<details><summary>快照哈希与详细证据</summary><pre>{{哈希及详细索引}}</pre></details></section>
+<footer>静态分析；配置数量不等于运行帧实测性能。</footer>
+</main></body></html>

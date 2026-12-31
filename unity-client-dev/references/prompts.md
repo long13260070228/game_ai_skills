@@ -2,7 +2,11 @@
 
 本地 Unity 工程首次使用时按 [首次使用与工程标记](../SKILL.md) 登记项目指令。之后直接描述目标、入口、交互和预期结果即可。所有代码实现都按本 Skill 执行，无需每次输入 `$unity-client-dev`。已有需求文档、协议、同类功能、界面资源或修改限制时一并给出。
 
-## 首次绑定
+## 首次检查与绑定
+
+> $unity-client-dev 首次开发时自动补装缺失的 Unity 专项 Skill 和 OpenSpec，复查安装结果，保留本机已有版本和目标工程的 OpenSpec 配置。
+
+> $unity-client-dev 只读检查当前工程的关联 Skill、Unity Prefab Parser MCP 接口、OpenSpec CLI 版本和工程接入情况，列出缺项、影响及补齐建议，不安装或初始化。
 
 > $unity-client-dev 标记当前工作目录所在的 Unity 工程，保留已有项目指令，核对标记是否生效。仅登记规范，不修改业务代码。
 
